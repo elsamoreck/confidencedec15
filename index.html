@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Guide to Dial Up Your Confidence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(227, 28, 37, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 70% 70%, rgba(227, 28, 37, 0.06) 0%, transparent 45%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-icon {
+            width: 70px;
+            height: 70px;
+            border: 2px solid var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-icon .dial {
+            width: 30px;
+            height: 4px;
+            background: var(--red);
+            border-radius: 2px;
+            transform: rotate(-30deg);
+            transform-origin: left center;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(50px, 12vw, 130px);
+            line-height: 0.85;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 500px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2.5s infinite;
+        }
+
+        .scroll-cue .arrow {
+            width: 24px;
+            height: 24px;
+            border-right: 2px solid var(--red);
+            border-bottom: 2px solid var(--red);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 20px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 82px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 14px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Level Sections */
+        .level {
+            padding: 90px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .level-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .level-dial {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .level-dial .needle {
+            width: 20px;
+            height: 3px;
+            background: var(--red);
+            border-radius: 2px;
+            transform-origin: left center;
+        }
+
+        .level-dial.l1 .needle { transform: rotate(-60deg); }
+        .level-dial.l2 .needle { transform: rotate(-30deg); }
+        .level-dial.l3 .needle { transform: rotate(0deg); }
+        .level-dial.l4 .needle { transform: rotate(30deg); }
+        .level-dial.l5 .needle { transform: rotate(60deg); }
+
+        .level-info {
+            flex: 1;
+        }
+
+        .level-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--gray);
+            margin-bottom: 6px;
+        }
+
+        .level h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .level p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .level strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .level em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Daily Practice Box */
+        .practice-box {
+            background: var(--off-black);
+            margin-top: 32px;
+            overflow: hidden;
+        }
+
+        .practice-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--white);
+            padding: 18px 28px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .practice-box h3::before {
+            content: '→';
+            color: var(--red);
+        }
+
+        .practice-list {
+            padding: 24px 28px;
+        }
+
+        .practice-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .practice-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .practice-item .bullet {
+            width: 8px;
+            height: 8px;
+            background: var(--red);
+            flex-shrink: 0;
+            margin-top: 9px;
+        }
+
+        .practice-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        /* Upgrade Box */
+        .upgrade-box {
+            background: rgba(227, 28, 37, 0.07);
+            border-left: 3px solid var(--red);
+            padding: 24px 26px;
+            margin-top: 24px;
+        }
+
+        .upgrade-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .upgrade-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .progress-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .progress-segment {
+            width: 80px;
+            height: 6px;
+            background: var(--off-black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-segment::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--red);
+        }
+
+        .progress-segment.s1::after { width: 20%; }
+        .progress-segment.s2::after { width: 40%; }
+        .progress-segment.s3::after { width: 60%; }
+        .progress-segment.s4::after { width: 80%; }
+        .progress-segment.s5::after { width: 100%; }
+
+        .progress-label {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--gray);
+        }
+
+        .progress-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-top: 16px;
+        }
+
+        .progress-title .accent {
+            color: var(--red);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 80px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 23px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .level-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .progress-bar {
+                flex-wrap: wrap;
+            }
+            
+            .progress-segment {
+                width: 50px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-icon">
+            <div class="dial"></div>
+        </div>
+        <h1>DIAL UP YOUR<br><span class="accent">CONFIDENCE</span></h1>
+        <p class="hero-sub">Confidence isn't fixed at birth. It's a skill you build—level by level, day by day. Here's how to turn up the dial.</p>
+        <div class="scroll-cue">
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Confidence isn't something you either have or you don't. It's a dial, not a switch—and right now, yours is set somewhere. The question is: how do you turn it up?</p>
+            <p>The answer isn't "fake it till you make it." That creates a brittle shell that cracks under pressure. Real confidence is built through specific actions, repeated daily, that prove to your own brain that you're capable, worthy, and unshakeable.</p>
+            <p>Here are five levels to climb. Start where you are. Move up when you're ready.</p>
+        </section>
+
+        <section class="level">
+            <div class="level-header">
+                <div class="level-dial l1">
+                    <div class="needle"></div>
+                </div>
+                <div class="level-info">
+                    <div class="level-tag">LEVEL 01</div>
+                    <h2>MASTER YOUR PHYSIOLOGY</h2>
+                </div>
+            </div>
+            <p>Confidence starts in the body. <strong>How you stand, breathe, and move directly affects how you feel.</strong> Slouched shoulders and shallow breathing signal defeat to your nervous system. Expanded posture and deep breaths signal power.</p>
+            <p>This isn't motivational nonsense—it's biology. Your body sends signals to your brain constantly. <em>Change the signals, change the feeling.</em></p>
+            <p>Before any situation where you want to feel more confident, reset your physiology first. Stand tall. Breathe deep. Take up space. Your emotions will follow your body's lead.</p>
+            <div class="practice-box">
+                <h3>DAILY PRACTICE</h3>
+                <div class="practice-list">
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Morning power pose: 2 minutes of standing tall, arms wide, chest open</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Hourly posture check: set a reminder to reset your shoulders back and down</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Before high-stakes moments: 5 deep breaths, feeling your feet on the ground</p>
+                    </div>
+                </div>
+            </div>
+            <div class="upgrade-box">
+                <h3>LEVEL UP WHEN...</h3>
+                <p>Good posture feels natural, not forced. You catch yourself slouching and automatically correct it. Your breathing stays deep even when you're stressed.</p>
+            </div>
+        </section>
+
+        <section class="level">
+            <div class="level-header">
+                <div class="level-dial l2">
+                    <div class="needle"></div>
+                </div>
+                <div class="level-info">
+                    <div class="level-tag">LEVEL 02</div>
+                    <h2>KEEP PROMISES TO YOURSELF</h2>
+                </div>
+            </div>
+            <p>Every time you say you'll do something and don't do it, you erode self-trust. Every skipped workout, ignored alarm, broken commitment to yourself <strong>teaches your brain that your word means nothing.</strong></p>
+            <p>Confidence is built on a foundation of self-trust. And self-trust comes from evidence—<em>proof that when you say you'll do something, you do it.</em></p>
+            <p>Start small. Absurdly small if needed. Make promises you will definitely keep, then keep them without exception. Stack wins. Build the identity of someone who follows through.</p>
+            <div class="practice-box">
+                <h3>DAILY PRACTICE</h3>
+                <div class="practice-list">
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Make your bed every morning—no exceptions, no excuses</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Set one small daily commitment and honor it religiously</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>When you say you'll do something, write it down—then do it</p>
+                    </div>
+                </div>
+            </div>
+            <div class="upgrade-box">
+                <h3>LEVEL UP WHEN...</h3>
+                <p>You trust your own word. When you decide to do something, there's no internal debate—you just know it's going to happen because that's who you are now.</p>
+            </div>
+        </section>
+
+        <section class="level">
+            <div class="level-header">
+                <div class="level-dial l3">
+                    <div class="needle"></div>
+                </div>
+                <div class="level-info">
+                    <div class="level-tag">LEVEL 03</div>
+                    <h2>EXPAND YOUR COMFORT ZONE DAILY</h2>
+                </div>
+            </div>
+            <p>Confidence grows at the edge of discomfort. <strong>Every time you do something that scares you and survive, your brain updates what's possible.</strong> Your comfort zone expands. What terrified you becomes routine.</p>
+            <p>The key is consistent micro-challenges—not occasional massive leaps. <em>Daily small discomforts compound into unshakeable confidence over time.</em></p>
+            <p>Talk to one stranger. Speak up in one meeting. Hold eye contact one second longer than comfortable. These tiny edges, pushed every day, transform you completely.</p>
+            <div class="practice-box">
+                <h3>DAILY PRACTICE</h3>
+                <div class="practice-list">
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Do one thing that makes you slightly uncomfortable—every single day</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Start conversations with strangers: baristas, cashiers, people in line</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Share your opinion when you'd normally stay quiet</p>
+                    </div>
+                </div>
+            </div>
+            <div class="upgrade-box">
+                <h3>LEVEL UP WHEN...</h3>
+                <p>Your old challenges feel easy. Things that made your heart race a month ago now feel normal. You actively seek discomfort because you know it means growth.</p>
+            </div>
+        </section>
+
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-segment s1"></div>
+                <div class="progress-segment s2"></div>
+                <div class="progress-segment s3"></div>
+                <div class="progress-segment s4"></div>
+                <div class="progress-segment s5"></div>
+            </div>
+            <div class="progress-label">YOUR CONFIDENCE</div>
+            <div class="progress-title">EACH LEVEL <span class="accent">COMPOUNDS</span> ON THE LAST</div>
+        </div>
+
+        <section class="level">
+            <div class="level-header">
+                <div class="level-dial l4">
+                    <div class="needle"></div>
+                </div>
+                <div class="level-info">
+                    <div class="level-tag">LEVEL 04</div>
+                    <h2>REFRAME REJECTION AS DATA</h2>
+                </div>
+            </div>
+            <p>Confident people aren't immune to rejection—<strong>they just process it differently.</strong> Where insecure people see rejection as proof of unworthiness, confident people see information. Feedback. A data point in the experiment of life.</p>
+            <p>This reframe changes everything. When "no" stops meaning "you're not good enough" and starts meaning "not the right fit," <em>rejection loses its power to destabilize you.</em></p>
+            <p>Collect rejections like badges. Each one means you took a shot. Each one means you're in the arena while others watch from the sidelines.</p>
+            <div class="practice-box">
+                <h3>DAILY PRACTICE</h3>
+                <div class="practice-list">
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Set a "rejection goal"—aim to get rejected at least once per week</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>After any rejection, ask: "What can I learn?" rather than "What's wrong with me?"</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Celebrate attempts regardless of outcome—action is the win</p>
+                    </div>
+                </div>
+            </div>
+            <div class="upgrade-box">
+                <h3>LEVEL UP WHEN...</h3>
+                <p>Rejection barely registers emotionally. You process it quickly, extract any useful information, and move on. Your self-worth is no longer tied to external outcomes.</p>
+            </div>
+        </section>
+
+        <section class="level">
+            <div class="level-header">
+                <div class="level-dial l5">
+                    <div class="needle"></div>
+                </div>
+                <div class="level-info">
+                    <div class="level-tag">LEVEL 05</div>
+                    <h2>BUILD AN UNSHAKEABLE IDENTITY</h2>
+                </div>
+            </div>
+            <p>The highest level of confidence isn't about what you do—<strong>it's about who you know yourself to be.</strong> When your identity is solid, external events can't shake it. Rejection, failure, criticism—they bounce off because they don't match your internal reality.</p>
+            <p>This is where confidence becomes permanent. It's no longer something you perform or generate—<em>it's simply who you are.</em></p>
+            <p>You build this through all the previous levels, plus deliberate identity work: defining your values, living by them, and proving to yourself daily that you are the man you've decided to become.</p>
+            <div class="practice-box">
+                <h3>DAILY PRACTICE</h3>
+                <div class="practice-list">
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Write down who you are becoming—your values, standards, non-negotiables</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Ask daily: "Did I act in alignment with my identity today?"</p>
+                    </div>
+                    <div class="practice-item">
+                        <div class="bullet"></div>
+                        <p>Make decisions based on identity, not feelings: "Is this what that man would do?"</p>
+                    </div>
+                </div>
+            </div>
+            <div class="upgrade-box">
+                <h3>YOU'VE ARRIVED WHEN...</h3>
+                <p>You don't think about confidence anymore. You're not trying to be confident—you just are. Your sense of self doesn't waver based on circumstances. You know who you are regardless of what happens around you.</p>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Confidence isn't a destination—it's a practice. Start at level one. Master it. Move up. Keep climbing. Every day you work the system, you turn the dial a little higher. And one day, you'll realize it's been maxed out for a while.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
